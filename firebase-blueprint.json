@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the AI Study Partner application.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The unique identifier for the user."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "The user's email address."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The user's display name."
+        },
+        "photoURL": {
+          "type": "string",
+          "format": "uri",
+          "description": "The user's profile photo URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the user record was created."
+        }
+      },
+      "required": ["uid", "email"]
+    },
+    "StudyMaterial": {
+      "title": "Study Material",
+      "description": "Generated study materials for a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who owns this material."
+        },
+        "source": {
+          "type": "string",
+          "description": "The source URL or transcript text."
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["url", "text"],
+          "description": "The type of the source material."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Structured lecture notes."
+        },
+        "concepts": {
+          "type": "string",
+          "description": "Key academic concepts."
+        },
+        "flashcards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "front": { "type": "string" },
+              "back": { "type": "string" }
+            }
+          },
+          "description": "A list of flashcards."
+        },
+        "exam": {
+          "type": "string",
+          "description": "Practice exam questions."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Visual summary description."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the study material was generated."
+        }
+      },
+      "required": ["userId", "source", "sourceType", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "/studyMaterials/{materialId}": {
+      "schema": "StudyMaterial",
+      "description": "Collection of study materials owned by users."
+    }
+  }
+}

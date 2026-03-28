@@ -1,0 +1,5 @@
+{
+  "name": "Classroom AI",
+  "description": "Turn any lecture into study materials. Upload a lecture recording or YouTube URL and instantly generate structured notes, key concepts, flashcards, and practice exams with AI.",
+  "requestFramePermissions": []
+}
